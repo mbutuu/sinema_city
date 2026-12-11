@@ -1,0 +1,32 @@
+{
+  "name": "sinema-city-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/sync-config.mjs",
+    "dev": "next dev -p 3130",
+    "prebuild": "node scripts/sync-config.mjs",
+    "build": "next build",
+    "start": "next start -p 3130",
+    "typecheck": "node scripts/sync-config.mjs && tsc --noEmit",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "next": "16.4.6",
+    "qrcode": "^1.5.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.4",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "pngjs": "^7.0.0",
+    "typescript": "^5"
+  }
+}

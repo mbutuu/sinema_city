@@ -1,0 +1,80 @@
+/* ---------- featured hero ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: 20px 28px; }
+.backdrop {
+  position: absolute; inset: 0 0 auto 0; z-index: -1;
+  width: 100%; height: 300px; object-fit: cover; opacity: 0.45;
+  -webkit-mask: linear-gradient(#000 40%, #0000); mask: linear-gradient(#000 40%, #0000);
+}
+.heroInner {
+  display: grid; gap: 16px 18px;
+  grid-template-columns: 132px 1fr;
+  grid-template-areas: "poster text" "times times";
+  align-items: end;
+}
+.heroText { grid-area: text; min-width: 0; }
+.heroTitle { font-size: clamp(1.75rem, 8vw, 4.5rem); text-wrap: balance; }
+.heroTitle a { text-decoration: none; }
+.heroTitle a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.synopsis { display: none; }
+.heroTimes { grid-area: times; }
+.timesHeading { font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; margin-bottom: 10px; }
+
+/* Marquee lights around the featured poster: they switch on once, in a sweep. */
+@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+.marquee { grid-area: poster; position: relative; display: block; padding: 9px; }
+.marquee::before {
+  content: ""; position: absolute; inset: 0;
+  border: 4px dotted var(--marigold); border-radius: 10px;
+  -webkit-mask: conic-gradient(from 200deg, #000 var(--sweep), #0000 0);
+  mask: conic-gradient(from 200deg, #000 var(--sweep), #0000 0);
+  animation: lights 1.6s cubic-bezier(.5, 0, .3, 1) .2s both;
+}
+@keyframes lights { from { --sweep: 0deg; } to { --sweep: 360deg; } }
+.marquee .poster { border-radius: 4px; }
+
+@media (min-width: 768px) {
+  .hero { padding-block: 48px 56px; }
+  .backdrop { height: 100%; opacity: 0.35; -webkit-mask: linear-gradient(90deg, #0000, #000 35%, #000 70%, #0000); mask: linear-gradient(90deg, #0000, #000 35%, #000 70%, #0000); }
+  .heroInner {
+    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-areas: "poster text" "poster times";
+    align-items: start; gap: 24px 48px;
+  }
+  .heroText { align-self: end; }
+  .marquee { padding: 14px; }
+  .marquee::before { border-width: 6px; border-radius: 14px; }
+  .synopsis { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 60ch; color: var(--cream-2); margin: 12px 0 0; }
+}
+
+/* ---------- shared bits ---------- */
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 10px 0 0; color: var(--cream-2); font-size: 0.875rem; }
+.times { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.poster { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; background: var(--night-2); border-radius: var(--radius-s); }
+.posterBlank { aspect-ratio: 2 / 3; display: grid; place-items: center; padding: 12px; background: var(--night-2); border-radius: var(--radius-s); font-family: var(--font-display); text-align: center; }
+.h2 { font-size: 1.75rem; margin: 40px 0 16px; }
+@media (min-width: 768px) { .h2 { font-size: 2.25rem; margin-top: 56px; } }
+
+/* ---------- now showing ---------- */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.card { display: flex; flex-direction: column; height: 100%; }
+.cardLink { text-decoration: none; display: block; }
+.cardLink:hover .cardTitle { text-decoration: underline; }
+.cardTitle { font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0; line-height: 1.3; margin-top: 10px; }
+.price { margin: 6px 0 10px; font-weight: 600; }
+.card .times { gap: 6px; }
+.more { display: inline-grid; place-items: center; min-height: 48px; padding: 0 10px; color: var(--cream); font-weight: 600; font-size: 0.875rem; }
+
+/* ---------- coming soon ---------- */
+.soon { display: grid; grid-auto-flow: column; grid-auto-columns: 128px; gap: 14px; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 8px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+@media (min-width: 768px) { .soon { grid-auto-columns: 180px; gap: 24px; } }
+.soon li { scroll-snap-align: start; }
+.soonCard { text-decoration: none; display: block; }
+.soonTitle { display: block; margin-top: 8px; font-weight: 600; line-height: 1.3; }
+.soonCard:hover .soonTitle { text-decoration: underline; }
+
+/* ---------- empty and error ---------- */
+.empty { padding-block: 48px; display: grid; gap: 16px; justify-items: start; }
+.empty h1 { font-size: 2rem; }
+.empty p { margin: 0; color: var(--cream-2); max-width: 55ch; }

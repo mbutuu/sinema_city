@@ -1,0 +1,30 @@
+{
+  "_note": "Invented demo data: KFCB-style age ratings set by hand, and price tier per film. Not official classifications.",
+  "tiers": {
+    "blockbuster": {"standard": 900, "premium": 1500, "accessible": 900},
+    "standard":    {"standard": 700, "premium": 1200, "accessible": 700},
+    "family":      {"standard": 600, "premium": 1000, "accessible": 600}
+  },
+  "films": {
+    "the-hunger-games-sunrise-on-the-reaping": {"age_rating": "16", "tier": "blockbuster"},
+    "heart-of-the-beast":                      {"age_rating": "16", "tier": "standard"},
+    "other-mommy":                             {"age_rating": "18", "tier": "standard"},
+    "resident-evil":                           {"age_rating": "18", "tier": "standard"},
+    "beware-boiuna":                           {"age_rating": "16", "tier": "standard"},
+    "guarding-stars":                          {"age_rating": "PG", "tier": "standard"},
+    "steps":                                   {"age_rating": "GE", "tier": "family"},
+    "breeder":                                 {"age_rating": "18", "tier": "standard"},
+    "you-can-see-everything":                  {"age_rating": "PG", "tier": "standard"},
+    "the-mosquito-bowl":                       {"age_rating": "16", "tier": "standard"},
+    "ghost-soldier":                           {"age_rating": "16", "tier": "standard"},
+    "ramayana-rise-of-a-legend":               {"age_rating": "PG", "tier": "blockbuster"},
+    "the-mongoose":                            {"age_rating": "16", "tier": "standard"},
+    "wicker":                                  {"age_rating": "PG", "tier": "standard"},
+    "ice-age-boiling-point":                   {"age_rating": "GE", "tier": "family"},
+    "artificial":                              {"age_rating": "16", "tier": "standard"},
+    "werwulf":                                 {"age_rating": "18", "tier": "standard"},
+    "the-angry-birds-movie-3":                 {"age_rating": "GE", "tier": "family"},
+    "the-12-dates-of-christmas":               {"age_rating": "PG", "tier": "standard"},
+    "mr-irrelevant":                           {"age_rating": "PG", "tier": "standard"}
+  }
+}

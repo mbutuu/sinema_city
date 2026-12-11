@@ -1,0 +1,17 @@
+.env
+*.env.local
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+node_modules/
+.next/
+playwright-report/
+test-results/
+src/generated/
+.env.*
+!.env.example
+*.tsbuildinfo
+.claude/settings.local.json
+*.log
+.DS_Store

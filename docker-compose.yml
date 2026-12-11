@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: sinema
+      POSTGRES_PASSWORD: sinema  # local development only
+      POSTGRES_DB: sinema
+    ports:
+      - "5435:5432"
+    volumes:
+      - sinema_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sinema -d sinema"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  sinema_pg:

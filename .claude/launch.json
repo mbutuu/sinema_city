@@ -1,0 +1,28 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "/home/loki/projects/sinema_city/api/.venv/bin/uvicorn",
+      "runtimeArgs": [
+        "app.main:app",
+        "--port",
+        "8100",
+        "--app-dir",
+        "/home/loki/projects/sinema_city/api"
+      ],
+      "port": 8100
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/home/loki/projects/sinema_city/web",
+        "run",
+        "dev"
+      ],
+      "port": 3130
+    }
+  ]
+}

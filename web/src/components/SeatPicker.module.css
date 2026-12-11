@@ -1,0 +1,131 @@
+.picker { padding-bottom: calc(var(--bar-h) + 24px); }
+
+/* ---------- key ---------- */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 10px 18px;
+  margin: 14px 0 6px; padding: 0; list-style: none;
+  font-size: 0.875rem; color: var(--cream-2);
+}
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.legend strong { color: var(--cream); font-weight: 600; }
+.stale { margin: 8px 0 0; padding: 10px 12px; border-radius: var(--radius-s); background: var(--night-2); border-left: 4px solid var(--coral); font-size: 0.875rem; }
+
+/* ---------- zoom ---------- */
+.zoomBar { display: flex; justify-content: flex-end; gap: 8px; padding: 8px var(--gutter) 4px; max-width: var(--max); margin-inline: auto; }
+.zoomBtn, .fitBtn {
+  min-width: 44px; height: 44px; padding: 0 12px;
+  display: inline-grid; place-items: center;
+  background: var(--night-2); border: 1px solid var(--night-3); border-radius: var(--radius-s);
+  font-weight: 600; font-size: 0.875rem; cursor: pointer;
+}
+.zoomHint { margin: 0 auto 0 0; align-self: center; font-size: 0.875rem; color: var(--cream-2); order: -1; }
+.zoomBtn svg { width: 22px; height: 22px; fill: var(--cream); }
+.zoomBtn:disabled { opacity: 0.4; cursor: default; }
+
+/* ---------- the hall ---------- */
+.viewport {
+  --s: calc(44px * var(--z, 1));
+  --gap: calc(6px * var(--z, 1));
+  overflow: auto;
+  touch-action: pan-x pan-y; /* one finger scrolls natively; two-finger pinch is ours */
+  overscroll-behavior-x: contain;
+  padding: 8px 0 16px;
+}
+.stage { width: max-content; min-width: 100%; padding-inline: max(4px, calc((100vw - (var(--cols) + 2) * (var(--s) + var(--gap))) / 2)); }
+
+.screen { position: relative; height: 44px; margin: 0 calc(var(--s) * 0.6) 20px; }
+.screen::before {
+  content: ""; position: absolute; inset: 0 0 auto;
+  height: 28px; border-top: 4px solid var(--cream); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 -10px 24px -8px rgb(255 244 224 / 0.35);
+}
+.screen span { position: absolute; inset: 14px 0 auto; text-align: center; font-size: 0.8125rem; color: var(--cream-2); }
+
+.map { display: grid; gap: var(--gap); }
+.row {
+  display: grid; gap: var(--gap); align-items: center;
+  grid-template-columns: var(--s) repeat(var(--cols), var(--s)) var(--s);
+}
+.row > span[role="gridcell"] { display: block; }
+.rowLabel {
+  position: sticky; left: 0; z-index: 2; /* row letters stay visible while you pan sideways */
+  align-self: stretch; display: grid; place-items: center;
+  background: linear-gradient(90deg, var(--night) 70%, #0000);
+  color: var(--cream-2); font-size: calc(0.8125rem * max(var(--z), 0.8)); font-weight: 600;
+}
+.rowLabel:last-child { left: auto; right: 0; background: linear-gradient(-90deg, var(--night) 70%, #0000); }
+
+/* ---------- seats: state shown by shape AND colour ---------- */
+.seat {
+  --line: var(--cream-2);
+  position: relative;
+  display: grid; place-items: center;
+  width: var(--s); height: var(--s); padding: 0;
+  background: transparent;
+  border: 2px solid var(--line); border-radius: calc(8px * var(--z));
+  color: var(--cream-2);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.num { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.viewport[data-overview] .num { display: none; }
+.viewport[data-overview] .seat { border-width: 1.5px; }
+.seat:hover[data-state="free"] { background: var(--night-3); color: var(--cream); }
+
+/* recliner: tall back, armrest bar at the bottom */
+.seat[data-type="premium"] { --line: var(--coral); border-radius: calc(14px * var(--z)) calc(14px * var(--z)) calc(5px * var(--z)) calc(5px * var(--z)); box-shadow: inset 0 calc(-5px * var(--z)) 0 0 rgb(255 77 94 / 0.35); }
+/* wheelchair space: square, open at the top */
+.seat[data-type="accessible"] { border-radius: calc(4px * var(--z)); border-top-style: dashed; }
+
+.seat[data-state="selected"] { background: var(--marigold); border-color: var(--marigold); color: var(--night); box-shadow: none; }
+
+.seat[data-state="taken"] {
+  border-color: transparent; cursor: not-allowed;
+  background:
+    linear-gradient(45deg, #0000 calc(50% - 1px), var(--cream-3) calc(50% - 1px) calc(50% + 1px), #0000 calc(50% + 1px)),
+    linear-gradient(-45deg, #0000 calc(50% - 1px), var(--cream-3) calc(50% - 1px) calc(50% + 1px), #0000 calc(50% + 1px)),
+    var(--night-3);
+  background-size: 50% 50%, 50% 50%, auto;
+  background-position: center; background-repeat: no-repeat;
+  box-shadow: none;
+}
+.icon { width: 62%; height: 62%; fill: currentColor; }
+
+.seat:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; z-index: 1; }
+
+/* mini seats in the key */
+.mini {
+  --s: 22px; --z: 1;
+  composes: seat;
+  width: 22px; height: 22px; flex: none; cursor: default; border-width: 2px;
+}
+.mini .icon { width: 70%; height: 70%; }
+
+/* ---------- messages and sticky bar ---------- */
+.msgArea { position: fixed; left: 0; right: 0; bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); z-index: 20; pointer-events: none; }
+.msg {
+  margin: 0 auto 8px; padding: 12px 14px; max-width: calc(var(--max) - 2 * var(--gutter));
+  width: calc(100% - 2 * var(--gutter));
+  background: var(--cream); color: var(--night); border-radius: var(--radius-s);
+  font-weight: 600; font-size: 0.9375rem; pointer-events: auto;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+.msg[data-kind="error"] { border-left: 6px solid #b0172a; }
+
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  min-height: var(--bar-h); padding-bottom: env(safe-area-inset-bottom);
+  background: var(--night-2); border-top: 1px solid var(--night-3);
+}
+/* ticket-stub notch along the top edge of the bar */
+.bar::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
+  background: repeating-linear-gradient(90deg, var(--night-3) 0 6px, #0000 6px 12px);
+}
+.barInner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--bar-h); }
+.barText { min-width: 0; }
+.barText p { margin: 0; }
+.barSeats { font-size: 0.875rem; color: var(--cream-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barTotal { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.barHint { color: var(--cream-2); font-size: 0.9375rem; }
+.barInner :global(.btn) { flex: none; min-width: 132px; }

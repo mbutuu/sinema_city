@@ -1,0 +1,119 @@
+/* Sinema City tokens. Brand colours are fixed by brand guidelines; the rest derive from them. */
+:root {
+  --night: #100c1a;
+  --night-2: #1b1528; /* raised surfaces */
+  --night-3: #2a2140; /* lines, inactive fills */
+  --cream: #fff4e0;
+  --cream-2: #c9bfb1; /* secondary text: 10.6:1 on night */
+  --cream-3: #9a9186; /* tertiary text, large/meta only: 6.2:1 on night */
+  --marigold: #ffb224; /* primary action, with night text */
+  --coral: #ff4d5e; /* highlights only, sparingly */
+
+  --seat: 44px; /* never smaller at default zoom */
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --gutter: 16px;
+  --max: 1200px;
+  --bar-h: 76px;
+
+  --font-display: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+button, input, select { font: inherit; color: inherit; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px; top: -60px;
+  z-index: 100;
+  background: var(--marigold); color: var(--night);
+  padding: 10px 14px; border-radius: var(--radius-s);
+  font-weight: 600;
+}
+.skip-link:focus { top: 8px; }
+
+/* Primary action: marigold with night text */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px;
+  border: 0; border-radius: var(--radius-s);
+  background: var(--marigold); color: var(--night);
+  font-weight: 700; font-size: 1rem; text-decoration: none;
+  cursor: pointer;
+}
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--night-3); color: var(--cream-3); cursor: not-allowed; }
+.btn-quiet {
+  background: transparent; color: var(--cream);
+  box-shadow: inset 0 0 0 2px var(--night-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.demo-banner {
+  margin: 0;
+  padding: 6px var(--gutter);
+  background: var(--night-2);
+  color: var(--cream-2);
+  font-size: 0.8125rem;
+  text-align: center;
+  border-bottom: 1px solid var(--night-3);
+}

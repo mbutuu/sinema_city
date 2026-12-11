@@ -1,0 +1,17 @@
+{
+  "name": "Sinema City",
+  "tagline": "Your night out, sorted.",
+  "demoNotice": "Demo: no real tickets are sold",
+  "timezone": "Africa/Nairobi",
+  "currency": "KES",
+  "branches": [
+    {"slug": "garden-city", "name": "Garden City", "area": "Thika Road",
+     "halls": [{"name": "Hall 1", "layout": "large"}, {"name": "Hall 2", "layout": "medium"}, {"name": "Hall 3", "layout": "small"}]},
+    {"slug": "two-rivers", "name": "Two Rivers", "area": "Limuru Road",
+     "halls": [{"name": "Hall 1", "layout": "large"}, {"name": "Hall 2", "layout": "medium"}]},
+    {"slug": "sarit", "name": "Sarit", "area": "Westlands",
+     "halls": [{"name": "Hall 1", "layout": "medium"}, {"name": "Hall 2", "layout": "small"}]},
+    {"slug": "the-junction", "name": "The Junction", "area": "Ngong Road",
+     "halls": [{"name": "Hall 1", "layout": "medium"}, {"name": "Hall 2", "layout": "small"}]}
+  ]
+}

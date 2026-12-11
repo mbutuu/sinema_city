@@ -1,0 +1,5 @@
+.header { border-bottom: 1px solid var(--night-3); }
+.inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+.logo { display: block; flex: none; margin-block: -6px; }
+.logo img { width: 136px; height: auto; }
+@media (min-width: 768px) { .logo img { width: 176px; } }

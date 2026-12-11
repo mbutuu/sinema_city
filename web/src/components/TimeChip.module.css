@@ -1,0 +1,23 @@
+/* Ticket-stub shape: notches cut into the left and right edges. */
+.chip {
+  --notch: 5px;
+  display: inline-flex; flex-direction: column; justify-content: center; align-items: center;
+  min-width: 76px; min-height: 48px; padding: 6px 14px;
+  background: var(--cream); color: var(--night);
+  text-decoration: none; line-height: 1.15;
+  border-radius: 4px;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+a.chip:hover { background: var(--marigold); }
+a.chip:focus-visible { outline: none; background: var(--marigold); box-shadow: inset 0 0 0 3px var(--night); }
+.time { font-weight: 700; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.sub { font-size: 0.75rem; font-weight: 500; }
+.few { color: #b0172a; font-weight: 700; } /* coral darkened for contrast on cream: 6.4:1 */
+.full { background: var(--night-3); color: var(--cream-2); }
+.compact { min-width: 0; padding: 6px 12px; }
+.compact .time { font-size: 1rem; }

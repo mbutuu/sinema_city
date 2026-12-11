@@ -1,0 +1,3 @@
+.gone { padding-block: 48px; display: grid; gap: 16px; justify-items: start; max-width: 640px; }
+.gone h1 { font-size: 2rem; }
+.gone p { margin: 0; color: var(--cream-2); }

@@ -1,0 +1,316 @@
+{
+  "exported_on": "2026-12-10",
+  "source": "TMDB via what2watch",
+  "films": [
+    {
+      "tmdb_id": 1300968,
+      "slug": "the-hunger-games-sunrise-on-the-reaping",
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+      "runtime_min": 159,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science Fiction"
+      ],
+      "poster_path": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+      "backdrop_path": "/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg",
+      "release_date": "2026-11-18",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1263337,
+      "slug": "heart-of-the-beast",
+      "title": "Heart of the Beast",
+      "overview": "After a harrowing plane crash, Special Forces officer James Belmont and his combat dog, Odin, find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
+      "runtime_min": 102,
+      "genres": [
+        "Adventure",
+        "Thriller"
+      ],
+      "poster_path": "/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg",
+      "backdrop_path": "/yE766yhgg98tKwTKd8CyNvAtmn6.jpg",
+      "release_date": "2026-09-23",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1400837,
+      "slug": "other-mommy",
+      "title": "Other Mommy",
+      "overview": "Young Bela forms a relationship with a sinister entity in her home that looks uncannily like her own mother, drawing her into a terrifying and increasingly dark world.",
+      "runtime_min": 93,
+      "genres": [
+        "Horror"
+      ],
+      "poster_path": "/fGRNCssTRrhYZxNzykGGCoMsAVq.jpg",
+      "backdrop_path": "/smZ8BT4Vzw4iCEppTLCnN8jNYtn.jpg",
+      "release_date": "2026-10-07",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1423191,
+      "slug": "resident-evil",
+      "title": "Resident Evil",
+      "overview": "Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.",
+      "runtime_min": 94,
+      "genres": [
+        "Adventure",
+        "Horror",
+        "Science Fiction"
+      ],
+      "poster_path": "/gAgWJhUSQWCgtKR8170nMkYlBda.jpg",
+      "backdrop_path": "/vqNSvCFknXObgqn7nOFrJVEeGht.jpg",
+      "release_date": "2026-09-16",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1244523,
+      "slug": "beware-boiuna",
+      "title": "Beware Boiúna",
+      "overview": "A medical mission deep in the Amazon becomes a desperate fight for survival when a colossal ancient predator awakens, turning the jungle into a deadly battleground where nature decides who lives and dies.",
+      "runtime_min": 103,
+      "genres": [
+        "Adventure",
+        "Horror",
+        "Thriller"
+      ],
+      "poster_path": "/tENVMxKvOkslv8kagVNdIEQ13RT.jpg",
+      "backdrop_path": "/9nU0FKNefmhbgi2xXlvZchZsqwm.jpg",
+      "release_date": "2026-10-01",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1551025,
+      "slug": "guarding-stars",
+      "title": "Guarding Stars",
+      "overview": "When a no-nonsense bodyguard is assigned to protect a charming action star over the holidays, sparks fly, secrets unravel, and Christmas gets a whole lot more complicated.",
+      "runtime_min": 109,
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "poster_path": "/5bsXFYXOlbzHBpl9mPaxmOPIQJ9.jpg",
+      "backdrop_path": "/qHvap0vpfTBIbv7cnR0OyBRqQHG.jpg",
+      "release_date": "2026-11-18",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1595124,
+      "slug": "steps",
+      "title": "Steps",
+      "overview": "After being blamed for disrupting the Royal Ball with a stolen magic wand, a misunderstood stepsister accidentally turns her sister into a frog and must team up with Cinderella and an unlikely ally to save the kingdom and rewrite their fairytale ending.",
+      "runtime_min": 107,
+      "genres": [
+        "Adventure",
+        "Animation",
+        "Comedy",
+        "Family",
+        "Fantasy"
+      ],
+      "poster_path": "/jtfCcWZ3ZyKdgi0u7JVOxEOSSJP.jpg",
+      "backdrop_path": "/g1bEboMx1a8JCg1jXeDCh24RtgW.jpg",
+      "release_date": "2026-11-20",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1496696,
+      "slug": "breeder",
+      "title": "Breeder",
+      "overview": "An eccentric poodle breeder lures a broke college student to her remote ranch with a promise of research funding. But, as he soon learns, there’s a catch.",
+      "runtime_min": 97,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "poster_path": "/alsb3UC17kxIcytLWvwkmL0STgU.jpg",
+      "backdrop_path": "/l5gJE9xW1FFtub3gUezh1PjBbY5.jpg",
+      "release_date": "2026-10-28",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1765072,
+      "slug": "you-can-see-everything",
+      "title": "You Can See Everything",
+      "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+      "runtime_min": 175,
+      "genres": [
+        "Documentary"
+      ],
+      "poster_path": "/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg",
+      "backdrop_path": "/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+      "release_date": "2026-10-16",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1458300,
+      "slug": "the-mosquito-bowl",
+      "title": "The Mosquito Bowl",
+      "overview": "In the aftermath of Pearl Harbor, four college football stars enlist in the US Marines, discovering the strength of brotherhood and the cost of war.",
+      "runtime_min": 129,
+      "genres": [
+        "Drama",
+        "War"
+      ],
+      "poster_path": "/uxYs0bNTF4XzM8LThJk2x3AJ0Iv.jpg",
+      "backdrop_path": "/nfcXn5yvBejpbljQIBrTlOMQZoC.jpg",
+      "release_date": "2026-10-29",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1562642,
+      "slug": "ghost-soldier",
+      "title": "Ghost Soldier",
+      "overview": "Henry “Fitz” Fitzgerald has spent years living quietly off the grid, hiding from a past few people know anything about. But when a powerful foreign corporation moves into his hometown to seize his neighbors’ land for a massive payday, Fitz is forced to reveal who he really is: a former Special Forces soldier and advanced weapons developer. Armed with experimental technology, lethal combat skills, and an unwavering code of justice, Fitz wages a one-man war against an enemy that never saw him coming.",
+      "runtime_min": 90,
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "poster_path": "/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+      "backdrop_path": "/ggqvhSdAASrseKuMlzk51sbvbE8.jpg",
+      "release_date": "2026-11-06",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 656908,
+      "slug": "ramayana-rise-of-a-legend",
+      "title": "Ramayana: Rise of a Legend",
+      "overview": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
+      "runtime_min": 195,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "poster_path": "/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
+      "backdrop_path": "/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg",
+      "release_date": "2026-11-05",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1294189,
+      "slug": "the-mongoose",
+      "title": "The Mongoose",
+      "overview": "A falsely accused war hero with nothing to lose leads police on an epic televised cross-country car chase, helped by members of his former Special Forces Army battalion and closely monitored by a fascinated public rooting for his safe getaway.",
+      "runtime_min": 99,
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "poster_path": "/eSS5mvSG84UUuvtbHel5Yu3Wik4.jpg",
+      "backdrop_path": "/uAe2LEuZ2xg312FY7D8Ei4bl0aG.jpg",
+      "release_date": "2026-10-29",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1195803,
+      "slug": "wicker",
+      "title": "Wicker",
+      "overview": "On the outskirts of a village by the sea, lives a Fisherwoman; smelly, single and perpetually ridiculed. One day, fed up with her stuffy, small-minded neighbours, she commissions herself a husband to be made from wicker. In an otherwise conservative town, this unconventional romance sparks outrage, jealousy and chaos.",
+      "runtime_min": 105,
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Romance"
+      ],
+      "poster_path": "/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
+      "backdrop_path": "/r4DTGm1f1r23cyjRJ5kFMh7qYlj.jpg",
+      "release_date": "2026-10-21",
+      "status": "now_showing"
+    },
+    {
+      "tmdb_id": 1384758,
+      "slug": "ice-age-boiling-point",
+      "title": "Ice Age: Boiling Point",
+      "overview": "A dinosaur-and-lava-filled madcap adventure takes Manny, Sid, Diego, Ellie, Buck, acorn-obsessed Scrat – this time joined by Baby Scrat and the enormous Jurassic Scrat – and the rest of the herd to visit never before-seen corners of the treacherous Lost World.",
+      "runtime_min": 103,
+      "genres": [
+        "Adventure",
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "poster_path": "/h90ZGL00jrbCIwRoQJ86xN8Wdov.jpg",
+      "backdrop_path": "/pJfMliqzzVzTU634zpYDMfYNX6c.jpg",
+      "release_date": "2027-01-28",
+      "status": "coming_soon"
+    },
+    {
+      "tmdb_id": 1492198,
+      "slug": "artificial",
+      "title": "Artificial",
+      "overview": "In November 2023, amidst the height of a global AI boom, OpenAI co-founder Ilya Sutskever teamed with the company board to make one of the defining decisions that has drastically reshaped the company as we know it, the firing of current CEO Sam Altman. This controversial decision would lead to immense backlash, ultimately resulting in Altman's return five days later.",
+      "runtime_min": 140,
+      "genres": [
+        "Comedy",
+        "Drama",
+        "History"
+      ],
+      "poster_path": "/tD4JOGcI5SSBKSFo4coObYwRlxE.jpg",
+      "backdrop_path": "/ovHvZm64SPWJyE3xbEFfDsFmaR8.jpg",
+      "release_date": "2026-12-25",
+      "status": "coming_soon"
+    },
+    {
+      "tmdb_id": 1421903,
+      "slug": "werwulf",
+      "title": "Werwulf",
+      "overview": "A harrowing tale of devotion, damnation and the devil within.",
+      "runtime_min": 120,
+      "genres": [
+        "Fantasy",
+        "Horror"
+      ],
+      "poster_path": "/whdGCRa5giUYXPJy7wzUvxllM6i.jpg",
+      "backdrop_path": "/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
+      "release_date": "2026-12-24",
+      "status": "coming_soon"
+    },
+    {
+      "tmdb_id": 1300926,
+      "slug": "the-angry-birds-movie-3",
+      "title": "The Angry Birds Movie 3",
+      "overview": "Red faces his greatest challenge yet—surviving fatherhood… while saving the world.",
+      "runtime_min": 96,
+      "genres": [
+        "Adventure",
+        "Animation",
+        "Comedy",
+        "Family"
+      ],
+      "poster_path": "/xyml31x5gu23tOMIFJ43XO4aTD6.jpg",
+      "backdrop_path": "/ieAytQ8YcWEZGQpbBy7vHVddwd.jpg",
+      "release_date": "2026-12-23",
+      "status": "coming_soon"
+    },
+    {
+      "tmdb_id": 1600653,
+      "slug": "the-12-dates-of-christmas",
+      "title": "The 12 Dates of Christmas",
+      "overview": "Christina Walker, a successful shop owner who has devoted her energy to her career at the expense of her dating life, goes on 12 dates in the 12 weeks leading up to Christmas hoping to find Mr. Right.",
+      "runtime_min": 96,
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "poster_path": "/w82vKEoYNZ9SxYxvccxO85CnZKE.jpg",
+      "backdrop_path": "/uRVWQyHPmkyKmjjkPQRO0Q475II.jpg",
+      "release_date": "2026-12-31",
+      "status": "coming_soon"
+    },
+    {
+      "tmdb_id": 1372443,
+      "slug": "mr-irrelevant",
+      "title": "Mr. Irrelevant",
+      "overview": "The last player selected in the 1983 NFL draft by the New York Giants, underdog John Tuggle, defies expectations on and off the field for head coach Bill Parcells, his newfound love, and his team, proving that remarkable hope and perseverance can transcend even the greatest challenges.",
+      "runtime_min": 125,
+      "genres": [
+        "Drama"
+      ],
+      "poster_path": "/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg",
+      "backdrop_path": "/xhQsgJwT9vSLsqNWQCqKEgx6A1G.jpg",
+      "release_date": "2026-12-25",
+      "status": "coming_soon"
+    }
+  ]
+}

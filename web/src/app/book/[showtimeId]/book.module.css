@@ -1,0 +1,14 @@
+.top { border-bottom: 1px solid var(--night-3); background: var(--night); }
+.topInner { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 8px; padding-block: 8px; }
+.back { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.back svg { width: 28px; height: 28px; fill: var(--cream); }
+.back:hover { background: var(--night-2); }
+.summary { min-width: 0; }
+.title { font-size: 1.375rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.when { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 4px 0 0; font-size: 0.875rem; color: var(--cream-2); }
+.when strong { color: var(--cream); }
+.step { margin: 0; font-size: 0.8125rem; color: var(--cream-2); align-self: start; padding-top: 4px; white-space: nowrap; }
+.closed { padding-block: 40px; display: grid; gap: 12px; justify-items: start; }
+.closed h2 { font-size: 1.75rem; }
+.closed p { margin: 0; color: var(--cream-2); }
+@media (min-width: 768px) { .title { font-size: 2rem; } }
