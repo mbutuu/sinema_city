@@ -74,4 +74,12 @@ Run with `scripts/daraja_sandbox_check.py`: one KES 1 push to Safaricom's sandbo
 - **The test number never pays.** Final answers were `1032 "Request Cancelled by user."` and `1037 "DS timeout user cannot be reached."`, between 10 and 19 s after the push. So the success path, including a success confirmed by query, has still only been run against the mock.
 - **No `500.001.1001` reply was seen** in these runs. It is still handled as "unknown" in case it appears.
 
-Still unknown: whether sandbox callbacks reach us through a quick tunnel, and what a successful sandbox payment looks like.
+### End to end through the API, with a tunnel
+
+One booking was made through the API with the provider set to `daraja` and a Cloudflare quick tunnel as `SC_PUBLIC_BASE_URL`: hold one seat, add the customer with the sandbox test number, pay, and poll the payment status like the checkout page does.
+
+- **The callback arrived through the tunnel**, 12 s after the push, from a Safaricom address, on the secret callback path. It was logged (`callback`), then applied: the attempt became `cancelled` (1032), and the order went back to `held` so the customer could try again. No status query was needed.
+- The customer saw "You cancelled the M-Pesa request. Nothing was charged. You can try again." 15 s after paying.
+- The phone number in the event log is masked (`2547*****149`).
+
+Still unknown: what a **successful** sandbox payment looks like, since Safaricom's test number never pays. Don't try your own number without checking first: some developers report that the sandbox sends a real prompt to a real Safaricom number.

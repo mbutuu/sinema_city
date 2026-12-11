@@ -134,6 +134,6 @@ cd api && .venv/bin/python ../scripts/daraja_sandbox_check.py
 
 ## Not proven yet
 
-- **Daraja sandbox end to end.** It needs your sandbox keys; everything so far ran against the mock.
+- **A successful Daraja sandbox payment.** The sandbox works end to end for failures, including callbacks through a tunnel (see [docs/PAYMENTS.md](docs/PAYMENTS.md#what-the-live-sandbox-did-11-december-2026)). Safaricom's test number never pays, so success has only been run against the mock.
 - **Lighthouse ≥ 90 on mobile:** reached only with 1× CPU throttling on this slow machine. See [docs/LIGHTHOUSE.md](docs/LIGHTHOUSE.md).
 - **Production hosting** (HTTPS, an image CDN instead of the built-in TMDB proxy, backups) is out of scope for the prototype.
