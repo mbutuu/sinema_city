@@ -128,10 +128,12 @@ To check the sandbox without the site:
 cd api && .venv/bin/python ../scripts/daraja_sandbox_check.py
 ```
 
+## Checked by hand
+
+- **On a real Android phone** (through a Cloudflare quick tunnel, 11 Dec 2026): pinch-zoom on the seat map, and camera scanning at check-in. The browser tests cover typed booking codes; the camera itself is not covered by any automated test.
+
 ## Not proven yet
 
 - **Daraja sandbox end to end.** It needs your sandbox keys; everything so far ran against the mock.
-- **Camera scanning on a real phone.** Typed codes are tested; the camera path was never run against a live camera.
-- **Pinch-zoom on the seat map on a real touchscreen.**
 - **Lighthouse ≥ 90 on mobile:** reached only with 1× CPU throttling on this slow machine. See [docs/LIGHTHOUSE.md](docs/LIGHTHOUSE.md).
 - **Production hosting** (HTTPS, an image CDN instead of the built-in TMDB proxy, backups) is out of scope for the prototype.
