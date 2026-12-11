@@ -44,7 +44,7 @@ I can't create the Daraja account for you, so these steps are yours:
 
 1. Sign up at developer.safaricom.co.ke, then create a sandbox app with the **M-Pesa Express Sandbox** product.
 2. Copy the Consumer Key and Consumer Secret, and the sandbox **Passkey** from the simulator's test data, into `.env` (see `.env.example`). Keep `SC_DARAJA_SHORTCODE=174379`.
-3. Check how the sandbox behaves (the push and repeated status queries), and send me the output:
+3. Check how the sandbox behaves (the push and repeated status queries). No tunnel is needed for this:
    ```bash
    cd api && .venv/bin/python ../scripts/daraja_sandbox_check.py
    ```
@@ -64,8 +64,14 @@ Things to know:
 - The quick-tunnel address changes on every run, so update `.env` each time.
 - If callbacks never arrive, the reconciler still settles payments by status query. That's the "no callback" path, and it works without the tunnel.
 
-## Not yet verified against the live sandbox
+## What the live sandbox did (11 December 2026)
 
-- The exact reply when a status query is asked too early. The docs don't describe it; community posts mention `500.001.1001` "The transaction is being processed". Any reply without a `ResultCode` counts as unknown.
-- Whether the sandbox query is reliable enough to confirm payments, which is decision 3 in the plan. `scripts/daraja_sandbox_check.py` will show this.
-- Whether sandbox callbacks arrive through a quick tunnel.
+Run with `scripts/daraja_sandbox_check.py`: one KES 1 push to Safaricom's sandbox test number (254708374149), then a status query every 5 seconds. Five pushes in total.
+
+- **Sign-in and push work.** The access token was issued and every push was accepted (`ResponseCode 0`).
+- **The callback address must be public HTTPS.** With `http://localhost:8100/...` Daraja refused the push with `400.002.02 Invalid CallBackURL`. The API now refuses to start with `SC_PAYMENT_PROVIDER=daraja` unless `SC_PUBLIC_BASE_URL` is `https://`.
+- **ResultCode 4999 is not a result.** Three runs out of five answered the first query (7 to 9 s after the push) with `4999 "The transaction is still under processing"`. A final code followed 7 to 11 s later. The provider used to treat every ResultCode as final, so it would have failed those payments while they were still going through. It now treats 4999 as "not known yet" and keeps asking; there's a test with the exact sandbox reply.
+- **The test number never pays.** Final answers were `1032 "Request Cancelled by user."` and `1037 "DS timeout user cannot be reached."`, between 10 and 19 s after the push. So the success path, including a success confirmed by query, has still only been run against the mock.
+- **No `500.001.1001` reply was seen** in these runs. It is still handled as "unknown" in case it appears.
+
+Still unknown: whether sandbox callbacks reach us through a quick tunnel, and what a successful sandbox payment looks like.

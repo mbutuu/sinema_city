@@ -55,6 +55,9 @@ class Settings(BaseSettings):
                 raise RuntimeError("Set SC_SECRET_KEY and SC_CALLBACK_SECRET outside development")
             if self.payment_provider == "mock":
                 raise RuntimeError("The mock payment provider is for development only")
+        if self.payment_provider == "daraja" and not self.public_base_url.startswith("https://"):
+            # Daraja refuses any CallBackURL that isn't public HTTPS (400.002.02, seen in the sandbox).
+            raise RuntimeError("SC_PAYMENT_PROVIDER=daraja needs SC_PUBLIC_BASE_URL to be a public https:// address (a tunnel)")
         if "api.safaricom.co.ke" in self.daraja_base_url:
             raise RuntimeError("This demo must never use the Daraja production API")
 

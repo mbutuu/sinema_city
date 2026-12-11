@@ -9,7 +9,8 @@ Written against the official docs at developer.safaricom.co.ke, read on 2026-12-
 - Push errors come back as {"requestId", "errorCode", "errorMessage"}; 500.001.1001 can mean
   "Unable to lock subscriber, a transaction is already in process" (wait at least 1 minute).
 - The query response carries ResultCode/ResultDesc but NO amount or receipt number.
-Not in the docs, so treated defensively: any query reply without a ResultCode is "unknown".
+Not in the docs, so treated defensively: any query reply without a ResultCode is "unknown", and so is
+ResultCode 4999 ("still under processing", seen in the live sandbox).
 """
 
 from __future__ import annotations
@@ -127,12 +128,19 @@ class DarajaProvider:
         except (httpx.HTTPError, ValueError, RuntimeError) as exc:
             return QueryResult("unknown", description=f"query failed: {type(exc).__name__}")
         log.info("stk query reply http=%s result=%s err=%s", r.status_code, body.get("ResultCode"), body.get("errorCode"))
+        if str(body.get("ResultCode", "")).strip() in STILL_PROCESSING:
+            return QueryResult("unknown", description=f"still processing: {body.get('ResultDesc', '')}"[:300])
         if body.get("ResultCode") not in (None, "") and str(body.get("ResponseCode", "0")) == "0":
             try:
                 return QueryResult("final", int(body["ResultCode"]), str(body.get("ResultDesc", "")))
             except (TypeError, ValueError):
                 pass
         return QueryResult("unknown", description=f"{body.get('errorCode', r.status_code)}: {body.get('errorMessage', '')}"[:300])
+
+
+# Query ResultCodes that are not an outcome. 4999 "The transaction is still under processing" was seen
+# in the live sandbox (11 Dec 2026), followed seconds later by the real result (1032, 1037).
+STILL_PROCESSING = {"4999"}
 
 
 def _error_code(r: httpx.Response) -> str | None:

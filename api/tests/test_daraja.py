@@ -94,6 +94,9 @@ def test_expired_token_is_refreshed_once(monkeypatch):
     (200, {"ResponseCode": "0", "MerchantRequestID": "m", "CheckoutRequestID": "c", "ResultCode": "0", "ResultDesc": "The service request is processed successfully."}, ("final", 0)),
     (200, {"ResponseCode": "0", "ResultCode": "1032", "ResultDesc": "Request canceled by the user"}, ("final", 1032)),
     (500, {"requestId": "r", "errorCode": "500.001.1001", "errorMessage": "The transaction is being processed"}, ("unknown", None)),
+    # Seen in the live sandbox (11 Dec 2026): a ResultCode that is NOT final. 1032 or 1037 followed seconds later.
+    (200, {"ResponseCode": "0", "ResponseDescription": "The service request has been accepted successfully", "MerchantRequestID": "m",
+           "CheckoutRequestID": "c", "ResultCode": "4999", "ResultDesc": "The transaction is still under processing"}, ("unknown", None)),
     (503, None, ("unknown", None)),
 ])
 def test_query_mapping(monkeypatch, status, reply, expected):
@@ -106,3 +109,13 @@ def test_production_url_is_refused(monkeypatch):
     monkeypatch.setattr(settings, "daraja_base_url", "https://api.safaricom.co.ke")
     with pytest.raises(RuntimeError):
         daraja.DarajaProvider()
+
+
+def test_daraja_needs_a_public_https_callback_address(monkeypatch):
+    """Daraja answers 400.002.02 Invalid CallBackURL for localhost or http, so refuse to start like that."""
+    monkeypatch.setattr(settings, "payment_provider", "daraja")
+    monkeypatch.setattr(settings, "public_base_url", "http://localhost:8100")
+    with pytest.raises(RuntimeError, match="public https"):
+        settings.check()
+    monkeypatch.setattr(settings, "public_base_url", "https://example.trycloudflare.com")
+    settings.check()
