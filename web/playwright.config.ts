@@ -1,8 +1,9 @@
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 // Runs against a production build on :3131 (so dev overlays and dev-only slowness don't skew results)
 // and the API on :8100 with the mock payment provider. Both are reused if already running.
-const API = "/home/loki/projects/sinema_city/api";
+const API = path.resolve(__dirname, "..", "api");
 export default defineConfig({
   testDir: "e2e",
   timeout: 60_000,

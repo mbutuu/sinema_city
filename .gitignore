@@ -15,3 +15,4 @@ src/generated/
 .claude/settings.local.json
 *.log
 .DS_Store
+PROMPT.md
